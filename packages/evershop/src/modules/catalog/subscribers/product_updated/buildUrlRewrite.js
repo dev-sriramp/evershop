@@ -1,8 +1,7 @@
 import { insertOnUpdate, select } from '@evershop/postgres-query-builder';
 import { pool } from '../../../../lib/postgres/connection.js';
-import { EventSubscriber } from '../../../../lib/event/subscriber.js';
 
-const buildUrlReWrite: EventSubscriber<'product_updated'> = async (data) => {
+export default async function buildUrlReWrite(data) {
   const productId = data.product_id;
   const productUuid = data.uuid;
   const categoryId = data.category_id;
@@ -53,6 +52,4 @@ const buildUrlReWrite: EventSubscriber<'product_updated'> = async (data) => {
       })
       .execute(pool);
   }
-};
-
-export default buildUrlReWrite;
+}
